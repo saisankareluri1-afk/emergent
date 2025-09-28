@@ -261,11 +261,14 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [resumeUploaded, setResumeUploaded] = useState(false);
+  const [activeTab, setActiveTab] = useState('jobs');
 
   const fetchJobs = async (query = '') => {
     if (!sessionToken) return;
     
     setLoading(true);
+    const startTime = performance.now();
+    
     try {
       const endpoint = query ? 
         `${API}/jobs/search?query=${encodeURIComponent(query)}` : 
@@ -275,7 +278,13 @@ const Dashboard = () => {
         headers: { Authorization: `Bearer ${sessionToken}` }
       });
       
+      const loadTime = performance.now() - startTime;
       setJobs(response.data.matches || []);
+      
+      // Show performance info if slow
+      if (loadTime > 1000) {
+        toast.info(`Search took ${(loadTime/1000).toFixed(1)}s`);
+      }
     } catch (error) {
       toast.error('Failed to fetch jobs');
       console.error('Jobs fetch error:', error);
