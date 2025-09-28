@@ -1,4 +1,4 @@
-import aioredis
+import redis.asyncio as redis
 import json
 import logging
 from typing import Any, Optional, Dict
@@ -16,10 +16,12 @@ class RedisCache:
     async def connect(self):
         """Connect to Redis"""
         try:
-            self.redis = await aioredis.from_url(
+            self.redis = redis.from_url(
                 self.redis_url,
                 encoding='utf-8',
-                decode_responses=True
+                decode_responses=True,
+                socket_connect_timeout=5,
+                socket_timeout=5
             )
             await self.redis.ping()
             logger.info("Redis connected successfully")
@@ -30,7 +32,7 @@ class RedisCache:
     async def disconnect(self):
         """Disconnect from Redis"""
         if self.redis:
-            await self.redis.close()
+            await self.redis.aclose()
             
     async def get(self, key: str) -> Optional[Any]:
         """Get value from cache"""
