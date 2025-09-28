@@ -706,6 +706,19 @@ async def seed_sample_jobs():
             "description_clean": "Manage cloud infrastructure and CI/CD pipelines. Strong focus on automation.",
             "source_url": "https://example.com/job5",
             "source_domain": "example.com"
+        },
+        {
+            "title": "AI Engineer - Generative AI",
+            "company": "NTT Data",
+            "location_norm": "Remote",
+            "remote_flag": True,
+            "salary_min": 150000,
+            "salary_max": 220000,
+            "seniority": "senior",
+            "skills_extracted": ["Python", "LangChain", "RAG", "LLMs", "TensorFlow", "PyTorch", "OpenAI", "Hugging Face"],
+            "description_clean": "Build and deploy generative AI solutions using LLMs, RAG, and advanced ML techniques. Work with cutting-edge AI technologies.",
+            "source_url": "https://example.com/job6",
+            "source_domain": "example.com"
         }
     ]
     
