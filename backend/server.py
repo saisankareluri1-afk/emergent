@@ -400,6 +400,7 @@ async def logout(credentials: HTTPAuthorizationCredentials = Depends(security)):
 
 # Resume endpoints  
 @api_router.post("/resume/upload")
+@monitor_performance("resume_upload")
 async def upload_resume(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user)
@@ -435,6 +436,10 @@ async def upload_resume(
         )
         
         await db.resume_parses.insert_one(result.dict())
+        
+        # Clear user's cached data
+        await cache.delete(user_profile_key(current_user.id))
+        await cache.delete(job_recommendations_key(current_user.id))
         
         return {"message": "Resume parsed successfully", "data": parsed_data}
         
