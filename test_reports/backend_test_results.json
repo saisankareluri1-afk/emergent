@@ -1,0 +1,79 @@
+{
+  "total_tests": 9,
+  "passed_tests": 8,
+  "failed_tests": 1,
+  "success_rate": 88.89,
+  "test_results": [
+    {
+      "test_name": "Server Connectivity",
+      "success": true,
+      "details": "Server reachable, status: 200",
+      "response_data": null,
+      "timestamp": "2025-09-28T17:44:07.425005"
+    },
+    {
+      "test_name": "Health Check",
+      "success": true,
+      "details": "Status: healthy",
+      "response_data": {
+        "status": "healthy",
+        "timestamp": "2025-09-28T17:44:07.458746+00:00"
+      },
+      "timestamp": "2025-09-28T17:44:07.460373"
+    },
+    {
+      "test_name": "JSON Response Format",
+      "success": true,
+      "details": "Response is valid JSON: True",
+      "response_data": null,
+      "timestamp": "2025-09-28T17:44:07.495637"
+    },
+    {
+      "test_name": "CORS Headers",
+      "success": false,
+      "details": "CORS headers: {'Access-Control-Allow-Origin': None, 'Access-Control-Allow-Methods': None, 'Access-Control-Allow-Headers': None}",
+      "response_data": {
+        "Access-Control-Allow-Origin": null,
+        "Access-Control-Allow-Methods": null,
+        "Access-Control-Allow-Headers": null
+      },
+      "timestamp": "2025-09-28T17:44:07.535111"
+    },
+    {
+      "test_name": "Auth Me (No Token)",
+      "success": true,
+      "details": "Status code: 401 (Expected 401 for unauthenticated)",
+      "response_data": "{\"detail\":\"Not authenticated\"}",
+      "timestamp": "2025-09-28T17:44:07.569837"
+    },
+    {
+      "test_name": "Job Recommendations (No Auth)",
+      "success": true,
+      "details": "Status code: 401 (Expected 401 for unauthenticated)",
+      "response_data": "{\"detail\":\"Authentication required\"}",
+      "timestamp": "2025-09-28T17:44:07.602215"
+    },
+    {
+      "test_name": "Job Search (No Auth)",
+      "success": true,
+      "details": "Status code: 401 (Expected 401 for unauthenticated)",
+      "response_data": "{\"detail\":\"Authentication required\"}",
+      "timestamp": "2025-09-28T17:44:07.640731"
+    },
+    {
+      "test_name": "Resume Upload (No Auth)",
+      "success": true,
+      "details": "Status code: 401 (Expected 401 for unauthenticated)",
+      "response_data": "{\"detail\":\"Authentication required\"}",
+      "timestamp": "2025-09-28T17:44:07.675770"
+    },
+    {
+      "test_name": "Invalid Endpoint",
+      "success": true,
+      "details": "Status code: 404 (Expected 404 for invalid endpoint)",
+      "response_data": "{\"detail\":\"Not Found\"}",
+      "timestamp": "2025-09-28T17:44:07.714108"
+    }
+  ],
+  "timestamp": "2025-09-28T17:44:07.714698"
+}
