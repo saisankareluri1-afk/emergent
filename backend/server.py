@@ -449,6 +449,7 @@ async def upload_resume(
 
 # Job endpoints
 @api_router.get("/jobs/search")
+@monitor_performance("job_search")
 async def search_jobs(
     query: Optional[str] = None,
     location: Optional[str] = None,
@@ -461,6 +462,12 @@ async def search_jobs(
         raise HTTPException(status_code=401, detail="Authentication required")
     
     try:
+        # Check cache first
+        cache_key = job_search_key(query or "", location or "", remote or False, current_user.id)
+        cached_results = await cache.get(cache_key)
+        if cached_results:
+            return cached_results
+        
         # Build MongoDB filter
         filter_query = {}
         
@@ -482,19 +489,27 @@ async def search_jobs(
         jobs_docs = await jobs_cursor.to_list(length=None)
         
         if not jobs_docs:
-            return {"matches": [], "total": 0}
+            result = {"matches": [], "total": 0}
+            await cache.set(cache_key, result, ttl=1800)  # Cache for 30 minutes
+            return result
         
         jobs = [Job(**job_doc) for job_doc in jobs_docs]
         
-        # Get user profile
-        user_doc = await db.users.find_one({"id": current_user.id})
-        user_profile = user_doc if user_doc else current_user.dict()
+        # Get user profile (cached)
+        user_profile = await get_cached_user_profile(current_user.id)
         
         # Calculate scores and explanations
         job_matches = []
         for job in jobs:
             score = calculate_job_score(user_profile, job)
-            explanation = await llm_router.match_jobs_explanation(user_profile, job)
+            
+            # Check for cached explanation
+            explanation_key = job_explanation_key(current_user.id, job.id)
+            explanation = await cache.get(explanation_key)
+            
+            if not explanation:
+                explanation = await llm_router.match_jobs_explanation(user_profile, job)
+                await cache.set(explanation_key, explanation, ttl=7200)  # Cache for 2 hours
             
             job_matches.append(JobMatch(
                 job=job,
@@ -506,16 +521,22 @@ async def search_jobs(
         job_matches.sort(key=lambda x: x.score, reverse=True)
         top_matches = job_matches[:limit]
         
-        return {
+        result = {
             "matches": [match.dict() for match in top_matches],
             "total": len(top_matches)
         }
+        
+        # Cache results
+        await cache.set(cache_key, result, ttl=1800)  # Cache for 30 minutes
+        
+        return result
         
     except Exception as e:
         logging.error(f"Job search failed: {e}")
         raise HTTPException(status_code=500, detail="Job search failed")
 
 @api_router.get("/jobs/recommendations")
+@monitor_performance("job_recommendations")
 async def get_job_recommendations(
     limit: int = 10,
     current_user: User = Depends(get_current_user)
@@ -524,16 +545,25 @@ async def get_job_recommendations(
     if not current_user:
         raise HTTPException(status_code=401, detail="Authentication required")
     
+    # Check cache first
+    cache_key = job_recommendations_key(current_user.id)
+    cached_recommendations = await cache.get(cache_key)
+    if cached_recommendations:
+        return cached_recommendations
+    
     # Get user's skills and preferences from parsed resume
-    user_doc = await db.users.find_one({"id": current_user.id})
-    if not user_doc or not user_doc.get('resume_parsed_json'):
+    user_profile = await get_cached_user_profile(current_user.id)
+    
+    if not user_profile.get('resume_parsed_json'):
         # Return some sample jobs if no resume parsed yet
         jobs_docs = await db.jobs.find().limit(limit).to_list(length=None)
         jobs = [Job(**job_doc) for job_doc in jobs_docs]
-        return {
+        result = {
             "matches": [{"job": job.dict(), "score": 0.5, "explanation": {"summary": "Upload resume for personalized matches"}} for job in jobs],
             "total": len(jobs)
         }
+        await cache.set(cache_key, result, ttl=1800)
+        return result
     
     # Use the same logic as search but without filters
     return await search_jobs(limit=limit, current_user=current_user)
