@@ -327,7 +327,20 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     
     # Find session in database
     session = await db.auth_sessions.find_one({"session_token": session_token})
-    if not session or session['expires_at'] < datetime.now(timezone.utc):
+    if not session:
+        return None
+    
+    # Handle timezone comparison properly
+    expires_at = session['expires_at']
+    now = datetime.now(timezone.utc)
+    
+    # If expires_at is naive, make it timezone-aware (assume UTC)
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    
+    if expires_at < now:
+        # Session expired, clean it up
+        await db.auth_sessions.delete_one({"session_token": session_token})
         return None
         
     # Get user
