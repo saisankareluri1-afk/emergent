@@ -497,8 +497,215 @@ const Dashboard = () => {
               </Card>
             </div>
           </TabsContent>
+          
+          <TabsContent value="admin">
+            <AdminDashboard sessionToken={sessionToken} />
+          </TabsContent>
         </Tabs>
       </div>
+    </div>
+  );
+};
+
+const AdminDashboard = ({ sessionToken }) => {
+  const [perfStats, setPerfStats] = useState(null);
+  const [complianceStats, setComplianceStats] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const fetchStats = async () => {
+    if (!sessionToken) return;
+    
+    setLoading(true);
+    try {
+      const [perfResponse, complianceResponse] = await Promise.all([
+        axios.get(`${API}/admin/performance`, {
+          headers: { Authorization: `Bearer ${sessionToken}` }
+        }),
+        axios.get(`${API}/admin/compliance`, {
+          headers: { Authorization: `Bearer ${sessionToken}` }
+        })
+      ]);
+      
+      setPerfStats(perfResponse.data);
+      setComplianceStats(complianceResponse.data);
+    } catch (error) {
+      toast.error('Failed to fetch admin stats');
+      console.error('Admin stats error:', error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchStats();
+    const interval = setInterval(fetchStats, 30000); // Update every 30 seconds
+    return () => clearInterval(interval);
+  }, [sessionToken]);
+
+  if (loading && !perfStats) {
+    return (
+      <div className="text-center py-8">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+        <p className="mt-2 text-gray-600">Loading performance metrics...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold text-gray-900">Performance Dashboard</h2>
+        <Button onClick={fetchStats} variant="outline" size="sm" data-testid="refresh-stats-btn">
+          Refresh
+        </Button>
+      </div>
+
+      {/* Performance Metrics */}
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Zap className="h-5 w-5 mr-2 text-blue-600" />
+              Cache Performance
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {perfStats?.cache ? (
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-600">Status</span>
+                  <Badge variant={perfStats.cache.connected ? "default" : "destructive"}>
+                    {perfStats.cache.connected ? "Connected" : "Disconnected"}
+                  </Badge>
+                </div>
+                
+                {perfStats.cache.connected && (
+                  <>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Memory Used</span>
+                      <span className="font-medium">{perfStats.cache.used_memory}</span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Hit Rate</span>
+                      <span className="font-medium">{perfStats.cache.hit_rate.toFixed(1)}%</span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Total Commands</span>
+                      <span className="font-medium">{perfStats.cache.total_commands_processed}</span>
+                    </div>
+                  </>
+                )}
+              </div>
+            ) : (
+              <p className="text-gray-500">Cache stats not available</p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center">
+              <Clock className="h-5 w-5 mr-2 text-green-600" />
+              API Performance
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-sm text-gray-600">Total Requests</span>
+                <span className="font-medium">{perfStats?.performance?.total_requests || 0}</span>
+              </div>
+              
+              {perfStats?.performance?.slow_queries?.length > 0 && (
+                <div>
+                  <p className="text-sm text-gray-600 mb-2">Recent Slow Queries:</p>
+                  <div className="space-y-2">
+                    {perfStats.performance.slow_queries.slice(0, 3).map((query, idx) => (
+                      <div key={idx} className="text-xs bg-yellow-50 p-2 rounded">
+                        <div className="font-medium">{query.endpoint}</div>
+                        <div className="text-gray-600">{(query.duration * 1000).toFixed(0)}ms</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              
+              {(!perfStats?.performance?.slow_queries || perfStats.performance.slow_queries.length === 0) && (
+                <div className="text-green-600 text-sm">
+                  ✅ All queries performing well (&lt;1s)
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Compliance Metrics */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <MapPin className="h-5 w-5 mr-2 text-purple-600" />
+            Compliance Status
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {complianceStats ? (
+            <div className="grid md:grid-cols-3 gap-6">
+              <div>
+                <h4 className="font-medium text-gray-900 mb-3">Blocked Domains</h4>
+                <div className="space-y-2">
+                  {complianceStats.blocked_domains.map((domain, idx) => (
+                    <Badge key={idx} variant="destructive" className="mr-2 mb-2">
+                      {domain}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-gray-900 mb-3">Whitelisted Domains</h4>
+                <div className="space-y-2">
+                  {complianceStats.whitelisted_domains.map((domain, idx) => (
+                    <Badge key={idx} variant="outline" className="mr-2 mb-2 border-green-200 text-green-700">
+                      {domain}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-gray-900 mb-3">Recent Activity</h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">Total Decisions</span>
+                    <span className="font-medium">{complianceStats.total_decisions}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">Allowed</span>
+                    <span className="font-medium text-green-600">{complianceStats.allowed_count}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">Blocked</span>
+                    <span className="font-medium text-red-600">{complianceStats.blocked_count}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-gray-500">Compliance stats not available</p>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Performance Tips */}
+      <Alert>
+        <Zap className="h-4 w-4" />
+        <AlertDescription>
+          <strong>Performance Targets:</strong> API responses &lt;500ms median, page loads &lt;2.5s p95.
+          Cache hit rates &gt;80% indicate good performance. Monitor slow queries for optimization opportunities.
+        </AlertDescription>
+      </Alert>
     </div>
   );
 };
