@@ -18,6 +18,12 @@ from hashlib import sha256
 import io
 import PyPDF2
 import re
+import time
+
+# Import our new modules
+from cache import cache, job_search_key, job_explanation_key, user_profile_key, job_recommendations_key
+from compliance import ComplianceManager
+from performance import perf_monitor, monitor_performance
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
