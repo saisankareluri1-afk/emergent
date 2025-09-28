@@ -621,6 +621,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Add OPTIONS handler for CORS preflight
+@app.options("/{path:path}")
+async def options_handler(path: str):
+    return {"message": "OK"}
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
