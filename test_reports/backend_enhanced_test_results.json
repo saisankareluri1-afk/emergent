@@ -1,0 +1,175 @@
+{
+  "test_run_timestamp": "2025-09-28T18:05:35.201405",
+  "total_tests": 23,
+  "passed_tests": 23,
+  "success_rate": 100.0,
+  "test_details": [
+    {
+      "test_name": "Health Check",
+      "passed": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-28T18:05:34.713901",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Performance Stats (Cache Info)",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.037s",
+      "timestamp": "2025-09-28T18:05:34.751346",
+      "response_data": null
+    },
+    {
+      "test_name": "Redis Cache Connected",
+      "passed": true,
+      "details": "Memory: 960.39K, Hit Rate: 0.0%",
+      "timestamp": "2025-09-28T18:05:34.751813",
+      "response_data": null
+    },
+    {
+      "test_name": "Health Check Performance",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.034s",
+      "timestamp": "2025-09-28T18:05:34.785562",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Performance Endpoint",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.042s",
+      "timestamp": "2025-09-28T18:05:34.828204",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Compliance Endpoint",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.036s",
+      "timestamp": "2025-09-28T18:05:34.865103",
+      "response_data": null
+    },
+    {
+      "test_name": "Performance Monitoring Active",
+      "passed": true,
+      "details": "3/3 endpoints under 1s",
+      "timestamp": "2025-09-28T18:05:34.865616",
+      "response_data": null
+    },
+    {
+      "test_name": "Performance Stats Retrieval",
+      "passed": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-28T18:05:34.902320",
+      "response_data": null
+    },
+    {
+      "test_name": "Slow Query Tracking",
+      "passed": true,
+      "details": "Found 0 slow queries in history",
+      "timestamp": "2025-09-28T18:05:34.902782",
+      "response_data": null
+    },
+    {
+      "test_name": "Compliance Stats Retrieval",
+      "passed": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-28T18:05:34.938509",
+      "response_data": null
+    },
+    {
+      "test_name": "Blocked Domains Configuration",
+      "passed": true,
+      "details": "Found blocked: ['linkedin.com', 'indeed.com'], Expected: ['linkedin.com', 'indeed.com']",
+      "timestamp": "2025-09-28T18:05:34.939060",
+      "response_data": null
+    },
+    {
+      "test_name": "Whitelisted Domains Configuration",
+      "passed": true,
+      "details": "Whitelisted domains: ['greenhouse.io', 'lever.co', 'jobs.gov']...",
+      "timestamp": "2025-09-28T18:05:34.939083",
+      "response_data": null
+    },
+    {
+      "test_name": "Compliance Decision Tracking",
+      "passed": true,
+      "details": "Total compliance decisions: 0",
+      "timestamp": "2025-09-28T18:05:34.939092",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Performance Dashboard",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.033s",
+      "timestamp": "2025-09-28T18:05:34.972327",
+      "response_data": null
+    },
+    {
+      "test_name": "Admin Compliance Dashboard",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.051s",
+      "timestamp": "2025-09-28T18:05:35.023980",
+      "response_data": null
+    },
+    {
+      "test_name": "Job Search API Structure",
+      "passed": true,
+      "details": "Status: 401",
+      "timestamp": "2025-09-28T18:05:35.056165",
+      "response_data": null
+    },
+    {
+      "test_name": "Job Search API Structure - Auth Protection",
+      "passed": true,
+      "details": "Endpoint properly protected with authentication",
+      "timestamp": "2025-09-28T18:05:35.056620",
+      "response_data": null
+    },
+    {
+      "test_name": "Job Recommendations API Structure",
+      "passed": true,
+      "details": "Status: 401",
+      "timestamp": "2025-09-28T18:05:35.090393",
+      "response_data": null
+    },
+    {
+      "test_name": "Job Recommendations API Structure - Auth Protection",
+      "passed": true,
+      "details": "Endpoint properly protected with authentication",
+      "timestamp": "2025-09-28T18:05:35.090844",
+      "response_data": null
+    },
+    {
+      "test_name": "Performance Endpoint Call #1",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.039s",
+      "timestamp": "2025-09-28T18:05:35.129907",
+      "response_data": null
+    },
+    {
+      "test_name": "Performance Endpoint Call #2",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.033s",
+      "timestamp": "2025-09-28T18:05:35.163014",
+      "response_data": null
+    },
+    {
+      "test_name": "Performance Endpoint Call #3",
+      "passed": true,
+      "details": "Status: 200, Duration: 0.037s",
+      "timestamp": "2025-09-28T18:05:35.200930",
+      "response_data": null
+    },
+    {
+      "test_name": "Cache Performance Improvement",
+      "passed": true,
+      "details": "First: 0.039s, Avg subsequent: 0.035s",
+      "timestamp": "2025-09-28T18:05:35.201376",
+      "response_data": null
+    }
+  ],
+  "summary": {
+    "redis_caching": "Tested cache connection and performance",
+    "performance_monitoring": "Tested API response time tracking",
+    "compliance_system": "Tested blocked/whitelisted domains",
+    "admin_endpoints": "Tested admin dashboard APIs"
+  }
+}
