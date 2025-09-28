@@ -569,7 +569,21 @@ async def get_job_recommendations(
     return await search_jobs(limit=limit, current_user=current_user)
 
 # Seed some sample jobs for demo
-async def seed_sample_jobs():
+async def get_cached_user_profile(user_id: str) -> Dict[str, Any]:
+    """Get user profile with caching"""
+    cache_key = user_profile_key(user_id)
+    cached_profile = await cache.get(cache_key)
+    
+    if cached_profile:
+        return cached_profile
+    
+    # Fetch from database
+    user_doc = await db.users.find_one({"id": user_id})
+    if user_doc:
+        await cache.set(cache_key, user_doc, ttl=3600)  # Cache for 1 hour
+        return user_doc
+    
+    return {}
     """Add sample jobs to database"""
     sample_jobs = [
         {
