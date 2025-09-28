@@ -729,10 +729,12 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
 async def startup_db():
-    """Initialize database with sample data"""
+    """Initialize database and cache"""
+    await cache.connect()
     await seed_sample_jobs()
-    logger.info("SwiftHire API started successfully")
+    logger.info("SwiftHire API started successfully with Redis caching")
 
 @app.on_event("shutdown") 
 async def shutdown_db_client():
+    await cache.disconnect()
     client.close()
