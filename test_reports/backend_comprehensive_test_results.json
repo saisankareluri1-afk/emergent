@@ -1,0 +1,94 @@
+{
+  "timestamp": "2025-09-28T18:23:12.941911",
+  "total_tests": 12,
+  "passed_tests": 10,
+  "success_rate": 83.33333333333334,
+  "test_results": [
+    {
+      "test_name": "Health Check",
+      "status": "\u2705 PASSED",
+      "duration": 0.05570578575134277,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Database Connectivity",
+      "status": "\u2705 PASSED",
+      "duration": 0.03105020523071289,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "CORS Configuration",
+      "status": "\u2705 PASSED",
+      "duration": 0.03172564506530762,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Admin Performance Dashboard",
+      "status": "\u2705 PASSED",
+      "duration": 0.03247952461242676,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Admin Compliance Dashboard",
+      "status": "\u2705 PASSED",
+      "duration": 0.03419160842895508,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "API Response Times",
+      "status": "\u2705 PASSED",
+      "duration": 0.38341736793518066,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Auth Session Endpoint",
+      "status": "\u274c FAILED",
+      "duration": 0.11753678321838379,
+      "result": false,
+      "expected": true
+    },
+    {
+      "test_name": "Protected Endpoints Security",
+      "status": "\u274c FAILED",
+      "duration": 0.1387009620666504,
+      "result": false,
+      "expected": true
+    },
+    {
+      "test_name": "Real Resume Download",
+      "status": "\u2705 PASSED",
+      "duration": 0.10843491554260254,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "LLM Integration Availability",
+      "status": "\u2705 PASSED",
+      "duration": 0.03392219543457031,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Job Search Performance",
+      "status": "\u2705 PASSED",
+      "duration": 0.37732958793640137,
+      "result": true,
+      "expected": true
+    },
+    {
+      "test_name": "Sample Jobs Availability",
+      "status": "\u2705 PASSED",
+      "duration": 0.03298759460449219,
+      "result": true,
+      "expected": true
+    }
+  ],
+  "backend_url": "https://talentlaunch.preview.emergentagent.com",
+  "resume_url": "https://customer-assets.emergentagent.com/job_talentlaunch/artifacts/ogo4v2wj_sai%20Ai%20NTT.pdf"
+}
