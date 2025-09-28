@@ -568,7 +568,6 @@ async def get_job_recommendations(
     # Use the same logic as search but without filters
     return await search_jobs(limit=limit, current_user=current_user)
 
-# Seed some sample jobs for demo
 async def get_cached_user_profile(user_id: str) -> Dict[str, Any]:
     """Get user profile with caching"""
     cache_key = user_profile_key(user_id)
@@ -584,6 +583,43 @@ async def get_cached_user_profile(user_id: str) -> Dict[str, Any]:
         return user_doc
     
     return {}
+
+# Admin endpoints
+@api_router.get("/admin/performance")
+@monitor_performance("admin_performance")
+async def get_performance_stats():
+    """Get performance statistics"""
+    return {
+        "performance": perf_monitor.get_stats(),
+        "cache": await cache.get_stats()
+    }
+
+@api_router.get("/admin/compliance")
+@monitor_performance("admin_compliance")
+async def get_compliance_stats():
+    """Get compliance statistics"""
+    return await compliance_manager.get_compliance_stats()
+
+@api_router.post("/admin/compliance/block-domain")
+async def block_domain(domain: str):
+    """Block a domain from crawling"""
+    success = await compliance_manager.add_blocked_domain(domain)
+    return {"success": success, "message": f"Domain {domain} blocked"}
+
+@api_router.delete("/admin/compliance/block-domain")
+async def unblock_domain(domain: str):
+    """Unblock a domain"""
+    success = await compliance_manager.remove_blocked_domain(domain)
+    return {"success": success, "message": f"Domain {domain} unblocked"}
+
+@api_router.post("/admin/compliance/whitelist-domain")
+async def whitelist_domain(domain: str):
+    """Whitelist a domain"""
+    success = await compliance_manager.add_whitelisted_domain(domain)
+    return {"success": success, "message": f"Domain {domain} whitelisted"}
+
+# Seed some sample jobs for demo
+async def seed_sample_jobs():
     """Add sample jobs to database"""
     sample_jobs = [
         {
