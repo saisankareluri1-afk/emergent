@@ -411,7 +411,7 @@ def main():
                 "test_results": tester.test_results,
                 "backend_url": tester.base_url,
                 "resume_url": tester.resume_url
-            }, indent=2)
+            }, f, indent=2)
         
         print(f"\n📁 Results saved to: {results_file}")
         
