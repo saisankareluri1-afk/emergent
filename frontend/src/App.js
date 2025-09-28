@@ -364,10 +364,11 @@ const Dashboard = () => {
       </header>
 
       <div className="container mx-auto px-4 py-8">
-        <Tabs defaultValue="jobs" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="jobs" data-testid="jobs-tab">Job Search</TabsTrigger>
             <TabsTrigger value="profile" data-testid="profile-tab">Profile</TabsTrigger>
+            <TabsTrigger value="admin" data-testid="admin-tab">Performance</TabsTrigger>
           </TabsList>
           
           <TabsContent value="jobs">
