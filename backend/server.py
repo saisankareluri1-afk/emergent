@@ -306,7 +306,14 @@ def calculate_job_score(user_profile: Dict[str, Any], job: Job) -> float:
         score += 0.3
     
     # Recency bonus (20% of score)
-    days_old = (datetime.now(timezone.utc) - job.posted_at).days
+    job_posted_at = job.posted_at
+    now = datetime.now(timezone.utc)
+    
+    # Handle timezone comparison properly
+    if job_posted_at.tzinfo is None:
+        job_posted_at = job_posted_at.replace(tzinfo=timezone.utc)
+    
+    days_old = (now - job_posted_at).days
     if days_old <= 7:
         score += 0.2
     elif days_old <= 30:
